@@ -1,4 +1,4 @@
-# 🔒 Wikiria Security Specification
+# Wikiria Security Specification
 
 **Last Updated:** February 16, 2026  
 **Security Review Status:** In Progress  
@@ -6,13 +6,13 @@
 
 ---
 
-## 🎯 Security Philosophy
+## Security Philosophy
 
 Wikiria follows the **Principle of Least Privilege**: Run with minimal permissions, never require admin rights, and isolate from both the host system and the game process.
 
 ---
 
-## ⚠️ CRITICAL: Desktop App Security vs Web Security
+## CRITICAL: Desktop App Security vs Web Security
 
 ### Key Differences from Web Applications
 
@@ -28,31 +28,30 @@ Wikiria follows the **Principle of Least Privilege**: Run with minimal permissio
 
 ---
 
-## ✅ CORRECT SECURITY PRINCIPLES FOR WIKIRIA
+## SECURITY IMPLEMENTATION
 
-### 1. **NEVER Request Admin Privileges** ⚡ CRITICAL
+### 1. **Run as Standard User (No Admin)** [CRITICAL]
 
-**❌ WRONG THINKING:** "Use admin folders so users can't tamper with the app"  
-**✅ CORRECT THINKING:** "Run as normal user, use user-writable locations"
+**Implementation:** Wikiria runs with standard user privileges and never requests elevation.
 
-**Why Admin is BAD:**
-- **Massive attack surface**: If your app has a vulnerability, attacker gets admin access to entire system
-- **UAC prompts annoy users**: Nobody wants constant prompts
-- **Violates least privilege**: App only needs to show wiki overlay, not system access
-- **Makes you liable**: If your app is compromised and has admin, you're responsible for system damage
+**Security Rationale:**
+- **Minimal attack surface**: Vulnerabilities cannot compromise system integrity
+- **User experience**: No UAC prompts or permission dialogs
+- **Least privilege principle**: Application only requires overlay rendering capabilities
+- **Reduced liability**: Limited access scope minimizes potential damage
 
-**What We Do Instead:**
+**Storage Locations:**
 ```
-✅ Use %APPDATA%\Wikiria\     (User-writable, no admin needed)
-✅ Use %LOCALAPPDATA%\         (Local user data)
-❌ NEVER %ProgramFiles%\       (Requires admin)
-❌ NEVER %SystemRoot%\         (System folder)
-❌ NEVER HKLM registry         (System-wide registry)
+✅ %APPDATA%\Wikiria\        (Configuration and user data)
+✅ %LOCALAPPDATA%\Wikiria\   (Cache and temporary files)
+❌ %ProgramFiles%\            (Not used - requires admin)
+❌ %SystemRoot%\              (Not used - system folder)
+❌ HKLM registry              (Not used - system-wide)
 ```
 
 ---
 
-### 2. **DLL Hijacking Prevention** ⚡ CRITICAL
+### 2. **DLL Hijacking Prevention** [CRITICAL]
 
 **Threat:** Attacker places malicious DLL in app directory, app loads it instead of legitimate DLL.
 
@@ -100,7 +99,7 @@ SetDllDirectory("");
 
 ---
 
-### 3. **Process Isolation from Terraria** ⚡ CRITICAL
+### 3. **Process Isolation from Terraria** [CRITICAL]
 
 **Threat:** Anti-cheat or anti-malware flags us as malicious if we interact with game process.
 
@@ -123,7 +122,7 @@ SetDllDirectory("");
 
 ---
 
-### 4. **WebView2 Security** ⚡ HIGH PRIORITY
+### 4. **WebView2 Security** [HIGH PRIORITY]
 
 **Threat:** User navigates to malicious website, XSS, drive-by downloads.
 
@@ -232,7 +231,7 @@ fileSecurity.SetAccessRuleProtection(true, false);
 
 ---
 
-### 6. **Code Signing** ⚡ RECOMMENDED
+### 6. **Code Signing** [RECOMMENDED]
 
 **Purpose:** Prevent tampering, establish trust, avoid SmartScreen warnings.
 
@@ -251,33 +250,25 @@ signtool sign /f "certificate.pfx" /p "password" /tr http://timestamp.digicert.c
 
 ---
 
-### 7. **Code Obfuscation** 
+### 7. **Code Transparency (No Obfuscation)**
 
-**Question:** Should we obfuscate?
+**Implementation:** Wikiria does not use code obfuscation.
 
-**Answer:** ⚠️ **Probably NOT for open-source project**
+**Rationale:**
+- **Open-source transparency**: Community can audit security measures
+- **Debuggability**: Stack traces and error reports remain readable
+- **Verifiable security**: Users can inspect implementation details
+- **Authentic integrity**: Code signing provides tamper detection
 
-**Pros:**
-- Harder to reverse engineer
-- Hides implementation details
-- Deters casual pirates (not applicable here)
-
-**Cons:**
-- Breaks debugging and stack traces
-- Community can't verify security
-- "Security through obscurity" is not real security
-- Conflicts with open-source transparency
-- Makes bug reports cryptic
-
-**Recommendation for Wikiria:**
+**Security Through Design:**
 ```
-❌ Do NOT obfuscate open-source version
-✅ Focus on secure-by-design instead
-✅ Make code auditable and transparent
-✅ Use code signing for integrity
+✅ Secure architecture and input validation
+✅ Auditable codebase
+✅ Code signing for authenticity
+❌ Obfuscation not used
 ```
 
-**If You Still Want Obfuscation:**
+**Note on Obfuscation Tools:**
 - Use ConfuserEx (free) or .NET Reactor (paid)
 - Only obfuscate release builds
 - Keep debug symbols separate
@@ -521,7 +512,7 @@ if (originalHash != currentHash)
 
 ---
 
-## 🛠️ IMPLEMENTATION CHECKLIST
+## IMPLEMENTATION CHECKLIST
 
 ### Phase 1: Immediate Security (Current Sprint)
 - [x] Run as normal user (asInvoker manifest)
@@ -550,7 +541,7 @@ if (originalHash != currentHash)
 
 ---
 
-## 🚨 SECURITY INCIDENT RESPONSE
+## SECURITY INCIDENT RESPONSE
 
 **If vulnerability discovered:**
 
@@ -569,7 +560,7 @@ if (originalHash != currentHash)
 
 ---
 
-## 📧 SECURITY CONTACTS
+## SECURITY CONTACTS
 
 **Report vulnerabilities to:** [Your security email]  
 **PGP Key:** [If you have one]  
@@ -577,7 +568,7 @@ if (originalHash != currentHash)
 
 ---
 
-## 🎓 LEARNING RESOURCES
+## LEARNING RESOURCES
 
 ### Thick Client Security (for web pentesters)
 - [OWASP Desktop App Security Top 10](https://owasp.org/)
@@ -591,7 +582,7 @@ if (originalHash != currentHash)
 
 ---
 
-## 📋 SECURITY TESTING PLAN
+## SECURITY TESTING PLAN
 
 ### Manual Testing
 - [ ] Try loading malicious URLs in WebView

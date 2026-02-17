@@ -1,4 +1,4 @@
-# 🎮 Wikiria - Terraria Wiki Overlay
+# Wikiria - Terraria Wiki Overlay
 
 > In-game wiki access without alt-tabbing. Built with WPF + WebView2.
 
@@ -6,16 +6,16 @@
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
 
-## ✨ Features
+## Features
 
-- 🎯 **Global Hotkey**: Press `Ctrl+Shift+W` anywhere to summon the wiki
-- 🪟 **Transparent Overlay**: Non-intrusive, stays on top of your game
-- 🔍 **Fast Search**: Instant access to Terraria wiki content
-- 🎨 **Dark Theme**: Easy on the eyes during long gaming sessions
-- 🔒 **Secure**: No game memory access, no injection, no anti-cheat issues
-- ⚡ **Lightweight**: Minimal performance impact (<150MB RAM, <1% CPU)
+- **Global Hotkey**: Press `Ctrl+Shift+W` anywhere to summon the wiki
+- **Transparent Overlay**: Non-intrusive, stays on top of your game
+- **Fast Search**: Instant access to Terraria wiki content
+- **Dark Theme**: Easy on the eyes during long gaming sessions
+- **Secure**: No game memory access, no injection, no anti-cheat issues
+- **Lightweight**: Minimal performance impact (<150MB RAM, <1% CPU)
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -47,7 +47,7 @@ dotnet build --configuration Release
 dotnet run --project Wikiria
 ```
 
-## 📖 Usage
+## Usage
 
 1. **Open Overlay**: Press `Ctrl+Shift+W` (configurable in settings)
 2. **Search**: Type in the search bar at the top
@@ -67,7 +67,7 @@ dotnet run --project Wikiria
 | `Ctrl+0` | Reset zoom |
 | `F1` | Show help |
 
-## ⚙️ Configuration
+## Configuration
 
 Settings are stored in `%APPDATA%\Wikiria\config.json`
 
@@ -82,7 +82,7 @@ Settings are stored in `%APPDATA%\Wikiria\config.json`
 }
 ```
 
-## 🎮 Game Compatibility
+## Game Compatibility
 
 ✅ **Fully Compatible**
 - Windowed mode
@@ -92,7 +92,7 @@ Settings are stored in `%APPDATA%\Wikiria\config.json`
 ⚠️ **Limited Support**
 - Exclusive fullscreen (overlay won't show - switch to borderless)
 
-## 🛡️ Security & Safety
+## Security & Safety
 
 Wikiria is designed to be 100% safe for use with Terraria:
 
@@ -103,9 +103,9 @@ Wikiria is designed to be 100% safe for use with Terraria:
 - ✅ Restricts web navigation to official wiki only
 - ✅ No anti-cheat conflicts
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! Please check out our [ROADMAP.md](ROADMAP.md) for planned features.
+Contributions are welcome! 
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -113,21 +113,21 @@ Contributions are welcome! Please check out our [ROADMAP.md](ROADMAP.md) for pla
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - [Terraria Wiki](https://terraria.wiki.gg) for the amazing community resource
 - [Microsoft WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) for the embedded browser
-- Re-Logic for creating Terraria
+- Re-Logic for creating one of the best games.
 
-## 📞 Support
+## Support
 
-- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/yourusername/wikiria/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/yourusername/wikiria/discussions)
-- 📧 **Email**: your.email@example.com
+- **Bug Reports**: [GitHub Issues](https://github.com/Sebasalazaro/wikiria/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/Sebasalazaro/wikiria/discussions)
+- **Email**: sebasalazaro@gmail.com
 
 ---
 
